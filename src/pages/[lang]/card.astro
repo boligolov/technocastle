@@ -1,0 +1,192 @@
+---
+import VisitingCardLayout from '../../layouts/VisitingCardLayout.astro';
+import { t, type Lang, languages } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map(lang => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+
+if (lang !== 'en') {
+  return Astro.redirect('/en/card/');
+}
+
+const i = t('en');
+
+const navItems = [
+  { href: '/en/', label: i.nav.home, key: 'H' },
+  { href: '/en/books/', label: i.nav.books, key: 'B' },
+  { href: '/en/projects/', label: i.nav.projects, key: 'P' },
+  { href: '/en/stories/', label: i.nav.stories, key: 'S' },
+  { href: '/en/contact/', label: i.nav.contact, key: 'C' },
+];
+
+const spokenLanguages = [
+  { name: 'Russian', pct: 100, width: '100%' },
+  { name: 'English', pct: 70, width: '70%' },
+  { name: 'Polish', pct: 50, width: '50%' },
+];
+
+const stack = [
+  'Python', 'Go', 'PHP', 'Perl', 'Scala', 'TypeScript',
+  'PostgreSQL', 'MySQL', 'ClickHouse', 'Elasticsearch', 'MongoDB',
+  'Redis', 'Docker', 'Linux', 'Git',
+];
+
+const timeline = [
+  { era: '1990s', text: 'First programs on 486/DOS. QBasic, Pascal, batch files.' },
+  { era: '2000s', text: 'Web era: PHP, Perl, MySQL. Building things that break at 3 AM.' },
+  { era: '2010s', text: 'Enterprise scale: Python, Scala, PostgreSQL, distributed systems.' },
+  { era: '2020s', text: 'Go, cloud-native, ClickHouse, polyglot architecture. Krakow, Poland.' },
+];
+---
+
+<VisitingCardLayout>
+  <div id="boot-screen" aria-hidden="true">
+    <div class="boot-logo">TechnoCastle BIOS v1.0</div>
+    <div id="boot-lines"></div>
+    <div class="boot-skip">Click anywhere or wait to continue...</div>
+  </div>
+
+  <div id="desktop" class="visiting-card-screen tui-bg-blue-black">
+    <nav class="tui-nav card-nav">
+      <span class="tui-datetime" data-format="H:m:s"></span>
+      <ul>
+        {navItems.map(item => (
+          <li>
+            <a href={item.href}>
+              <span class="red-168-text">{item.key}</span>{item.label.slice(1)}
+            </a>
+          </li>
+        ))}
+        <li class="nav-exit">
+          <a href="/en/">
+            <span class="red-168-text">X</span> Exit <span class="tui-shortcut">Esc</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="card-workspace">
+      <div class="card-window-wrap">
+        <div class="tui-window cyan-168">
+          <fieldset class="tui-fieldset">
+            <legend class="white-255-text center">VISITCARD.EXE — Developer Profile</legend>
+            <span class="tui-fieldset-button"><span class="green-255-text">&#8597;</span></span>
+            <span class="tui-fieldset-button left"><span class="green-255-text">&#9632;</span></span>
+
+            <pre class="card-ascii" aria-hidden="true">{` _____         _                 _    _
+|_   _|__  ___| |__   ___   ___ | | _| | __ _  ___
+  | |/ _ \\/ __| '_ \\ / _ \\ / _ \\| |/ / |/ _\` |/ _ \\
+  | |  __/ (__| | | | (_) | (_) |   <| | (_| |  __/
+  |_|\\___|\\___|_| |_|\\___/ \\___/|_|\\_\\_|\\__,_|\\___|`}</pre>
+
+            <div class="tui-tabs card-tabs">
+              <ul>
+                <li><a class="tui-tab active" data-tab-content="tab-profile">Profile</a></li>
+                <li><a class="tui-tab" data-tab-content="tab-stack">Stack</a></li>
+                <li><a class="tui-tab" data-tab-content="tab-history">History</a></li>
+              </ul>
+            </div>
+
+            <div class="tui-tab-content" id="tab-profile">
+              <div class="card-field-row">
+                <span class="card-field-label">Role.......:</span>
+                <span class="card-field-value">Software Developer</span>
+              </div>
+              <div class="card-field-row">
+                <span class="card-field-label">Location...:</span>
+                <span class="card-field-value">Krakow, Poland</span>
+              </div>
+              <div class="card-field-row">
+                <span class="card-field-label">Experience.:</span>
+                <span class="card-field-value">20+ years (since the DOS era)</span>
+              </div>
+              <div class="card-field-row">
+                <span class="card-field-label">Also........:</span>
+                <span class="card-field-value">Writer, photographer, tinkerer</span>
+              </div>
+              <div class="card-field-row">
+                <span class="card-field-label">Status.....:</span>
+                <span class="card-field-value green-255-text">ACCEPTING INPUT<span class="card-blink">_</span></span>
+              </div>
+
+              <div class="card-section-title">&gt; SPOKEN LANGUAGES</div>
+              {spokenLanguages.map(item => (
+                <div class="card-lang-row">
+                  <span class="card-lang-name">{item.name}</span>
+                  <div class="tui-progress-bar tui-bg-blue-black">
+                    <span class="tui-progress-label black-text">{item.pct}%</span>
+                    <span class="tui-progress" style={`width: ${item.width}`}></span>
+                  </div>
+                  <span class="card-lang-pct">{item.pct}%</span>
+                </div>
+              ))}
+
+              <br />
+              <div class="tui-divider"></div>
+              <br />
+              <a href="/en/contact/" class="tui-button white-255-text">Contact</a>
+              <a href="https://github.com/boligolov" class="tui-button purple-168 white-255-text" target="_blank" rel="noopener">GitHub</a>
+            </div>
+
+            <div class="tui-tab-content" id="tab-stack" style="display: none;">
+              <div class="card-section-title">&gt; LANGUAGES &amp; TECHNOLOGIES</div>
+              <div class="card-stack-grid">
+                {stack.map(tech => (
+                  <span class="card-stack-tag">{tech}</span>
+                ))}
+              </div>
+
+              <div class="card-section-title">&gt; DIR C:\STACK</div>
+              <pre class="card-dir-listing" aria-hidden="true">{` Volume in drive C is DEV_SKILLS
+ Volume Serial Number is 4E2A-1991
+
+ Directory of C:\\STACK
+
+PYTHON   EXE     20 yr   Go         EXE     8 yr
+PHP      EXE     18 yr   PERL       EXE    15 yr
+SCALA    EXE     10 yr   TYPESCRIPT EXE     7 yr
+POSTGRES SQL     15 yr   MYSQL      SQL    18 yr
+CLICKHOUSE SQL    5 yr   ELASTIC    IDX     6 yr
+MONGODB  DB       8 yr   REDIS      DB      6 yr
+DOCKER   SYS      7 yr   LINUX      OS     20 yr
+                    14 File(s)  67108864 bytes free`}</pre>
+            </div>
+
+            <div class="tui-tab-content" id="tab-history" style="display: none;">
+              <div class="card-section-title">&gt; CAREER LOG</div>
+              <div class="card-timeline">
+                {timeline.map(entry => (
+                  <p>
+                    <span class="era">[{entry.era}]</span> {entry.text}
+                  </p>
+                ))}
+              </div>
+              <br />
+              <p class="yellow-255-text">
+                Started where every real programmer starts — a blinking cursor on a black screen.
+                Still here. Still compiling.
+              </p>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <div class="tui-statusbar card-statusbar">
+      <ul>
+        <li><a href="/en/"><span class="red-168-text">F1</span> Home</a></li>
+        <li><a href="/en/books/"><span class="red-168-text">F2</span> Books</a></li>
+        <li><a href="/en/projects/"><span class="red-168-text">F3</span> Projects</a></li>
+        <li><a href="/en/stories/"><span class="red-168-text">F4</span> Stories</a></li>
+        <span class="tui-statusbar-divider"></span>
+        <li><a href="/en/"><span class="red-168-text">Esc</span> Exit to site</a></li>
+        <li style="float: right; margin-right: 8px;">
+          <span class="green-255-text">C:\DEV&gt;</span> whoami<span class="card-blink">_</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</VisitingCardLayout>

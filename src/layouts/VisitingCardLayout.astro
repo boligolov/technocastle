@@ -1,0 +1,108 @@
+---
+import 'tuicss/dist/tuicss.min.css';
+import '../styles/visiting-card.css';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'VISITCARD.EXE' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="visiting-card-root tui-bg-blue-black no-tui-scroll">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Developer visiting card — TechnoCastle DOS terminal" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | TechnoCastle</title>
+  </head>
+  <body>
+    <slot />
+    <script src="/tuicss/tuicss.min.js" is:inline></script>
+    <script is:inline>
+      /* Boot sequence + keyboard shortcuts */
+      (function () {
+        const bootLines = [
+          'Award Medallion BIOS v6.0PG, An Energy Star Ally',
+          'Copyright (C) 1984-2001, Award Software, Inc.',
+          '',
+          'Main Processor  : Intel(R) Pentium(R) 4 2800 MHz',
+          'Memory Test     : 262144K OK',
+          '',
+          'Detecting Primary Master ... WDC AC33200F',
+          'Detecting Primary Slave  ... None',
+          '',
+          'Loading VISITCARD.EXE from C:\\DEV\\',
+          'Initializing TUI subsystem........ OK',
+          'Mounting C:\\STACK\\................ OK',
+          'Starting network stack............ OK',
+          '',
+          'C:\\> _',
+        ];
+
+        function initBoot() {
+          const bootScreen = document.getElementById('boot-screen');
+          const desktop = document.getElementById('desktop');
+          const container = document.getElementById('boot-lines');
+          if (!bootScreen || !desktop || !container) return;
+
+          let idx = 0;
+          let cancelled = false;
+
+          function finishBoot() {
+            if (cancelled) return;
+            cancelled = true;
+            bootScreen.classList.add('hidden');
+            desktop.classList.add('visible');
+          }
+
+          bootScreen.addEventListener('click', finishBoot);
+
+          function addLine() {
+            if (cancelled || idx >= bootLines.length) {
+              setTimeout(finishBoot, 400);
+              return;
+            }
+            const line = document.createElement('div');
+            line.className = 'boot-line visible';
+            line.textContent = bootLines[idx];
+            container.appendChild(line);
+            idx++;
+            setTimeout(addLine, idx < 4 ? 120 : idx < 8 ? 80 : 60);
+          }
+
+          addLine();
+        }
+
+        function initShortcuts() {
+          document.addEventListener('keydown', (e) => {
+            const map = {
+              F1: '/en/',
+              F2: '/en/books/',
+              F3: '/en/projects/',
+              F4: '/en/stories/',
+              F10: '/en/',
+            };
+            if (map[e.key]) {
+              e.preventDefault();
+              window.location.href = map[e.key];
+            }
+            if (e.key === 'Escape') {
+              window.location.href = '/en/';
+            }
+          });
+        }
+
+        initBoot();
+        initShortcuts();
+        document.addEventListener('astro:after-swap', () => {
+          initBoot();
+          initShortcuts();
+        });
+      })();
+    </script>
+  </body>
+</html>
