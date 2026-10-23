@@ -20,7 +20,7 @@ export default defineConfig({
         new URL(page).pathname !== '/',
       i18n: {
         defaultLocale: 'ru',
-        locales: { ru: 'ru', pl: 'pl', en: 'en' },
+        locales: { ru: 'ru', 'ru-l': 'ru-Latn', pl: 'pl', en: 'en' },
       },
     }),
   ],

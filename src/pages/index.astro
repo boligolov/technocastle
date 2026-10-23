@@ -1,5 +1,5 @@
 ---
-import { t, languages, defaultLang, type Lang } from '../i18n/utils';
+import { t, languages, defaultLang, langTags, type Lang } from '../i18n/utils';
 
 const langEntries = Object.entries(languages) as [Lang, string][];
 const absolute = (path: string) => new URL(path, Astro.site).href;
@@ -14,7 +14,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <title>TechnoCastle</title>
     <link rel="canonical" href={absolute('/')} />
     {langEntries.map(([code]) => (
-      <link rel="alternate" hreflang={code} href={absolute(`/${code}/`)} />
+      <link rel="alternate" hreflang={langTags[code]} href={absolute(`/${code}/`)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={absolute('/')} />
     <script is:inline>
@@ -33,7 +33,7 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
     <h1>TechnoCastle</h1>
     <ul>
       {langEntries.map(([code, name]) => (
-        <li><a href={`/${code}/`} hreflang={code} lang={code}>{name}</a></li>
+        <li><a href={`/${code}/`} hreflang={langTags[code]} lang={langTags[code]}>{name}</a></li>
       ))}
     </ul>
   </body>

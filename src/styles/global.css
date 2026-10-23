@@ -1,5 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
 
+/* Russian in Latin letters (ru-l), see public/fonts/iris-latin/LICENSE.txt */
+@font-face {
+  font-family: 'Iris Latin';
+  src: url('/fonts/iris-latin/IrisLatin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-heading: 'Lora', 'Georgia', serif;
@@ -21,6 +30,10 @@
   --accent-hover: #0066cc;
   --border: #e0ddd6;
   --shadow: rgba(0, 0, 0, 0.06);
+}
+
+html:lang(ru-Latn) {
+  --font-body: 'Iris Latin', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 [data-theme="dark"] {

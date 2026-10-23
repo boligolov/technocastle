@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { t, type Lang } from '../../../i18n/utils';
+import { t, displayLangs, dateLocales, type Lang } from '../../../i18n/utils';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { socialImage } from '../../../utils/seo';
@@ -8,10 +8,10 @@ import { schema } from '../../../utils/schema';
 
 export async function getStaticPaths() {
   const allProjects = await getCollection('projects');
-  return allProjects.map(project => ({
-    params: { lang: project.data.lang, slug: project.data.projectSlug },
+  return allProjects.flatMap(project => displayLangs(project.data.lang).map(lang => ({
+    params: { lang, slug: project.data.projectSlug },
     props: { project },
-  }));
+  })));
 }
 
 const { project } = Astro.props;
@@ -40,7 +40,7 @@ const jsonLd = [
 ];
 
 const dateFormatted = project.data.date.toLocaleDateString(
-  lang === 'ru' ? 'ru-RU' : lang === 'pl' ? 'pl-PL' : 'en-US',
+  dateLocales[lang],
   { year: 'numeric', month: 'long', day: 'numeric' }
 );
 ---

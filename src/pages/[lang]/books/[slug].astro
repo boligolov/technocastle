@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { t, type Lang } from '../../../i18n/utils';
+import { t, displayLangs, type Lang } from '../../../i18n/utils';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { metaDescription, socialImage } from '../../../utils/seo';
@@ -9,10 +9,10 @@ import { schema } from '../../../utils/schema';
 
 export async function getStaticPaths() {
   const allBooks = await getCollection('books');
-  return allBooks.map(book => ({
-    params: { lang: book.data.lang, slug: book.data.bookSlug },
+  return allBooks.flatMap(book => displayLangs(book.data.lang).map(lang => ({
+    params: { lang, slug: book.data.bookSlug },
     props: { book },
-  }));
+  })));
 }
 
 const { book } = Astro.props;

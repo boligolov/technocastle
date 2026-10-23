@@ -99,7 +99,7 @@ test.describe('Accent color', () => {
 });
 
 test.describe('Navigation (i18n)', () => {
-  const langs = ['en', 'ru', 'pl'];
+  const langs = ['en', 'ru', 'ru-l', 'pl'];
   const pages = ['', '/books', '/stories', '/projects', '/contact'];
 
   for (const lang of langs) {
@@ -171,9 +171,9 @@ test.describe('Language switcher', () => {
     await page.waitForLoadState('domcontentloaded');
   });
 
-  test('shows all 3 language buttons inline', async ({ page }) => {
+  test('shows all 4 language buttons inline', async ({ page }) => {
     const btns = page.locator('.lang-btn');
-    await expect(btns).toHaveCount(3);
+    await expect(btns).toHaveCount(4);
     await expect(btns.nth(0)).toBeVisible();
   });
 
@@ -184,11 +184,21 @@ test.describe('Language switcher', () => {
   });
 
   test('switching to Russian navigates to /ru', async ({ page }) => {
-    await page.click('.lang-btn:has-text("RU")');
+    await page.click('.lang-btn:text-is("RU")');
     await page.waitForLoadState('domcontentloaded');
     expect(page.url()).toContain('/ru');
     const active = page.locator('.lang-btn.active');
     await expect(active).toHaveText('RU');
+  });
+
+  test('switching to Russian in Latin letters navigates to /ru-l', async ({ page }) => {
+    await page.goto('/ru/books');
+    await page.click('.lang-btn:text-is("RU-L")');
+    await page.waitForLoadState('domcontentloaded');
+    expect(page.url()).toContain('/ru-l/books');
+    await expect(page.locator('.lang-btn.active')).toHaveText('RU-L');
+    await expect(page.locator('.page-content h1')).toHaveText('Knigi');
+    expect(await page.locator('html').getAttribute('lang')).toBe('ru-Latn');
   });
 
   test('switching to Polish navigates to /pl', async ({ page }) => {
@@ -203,7 +213,7 @@ test.describe('Language switcher', () => {
     await page.goto('/en/books');
     await page.waitForLoadState('domcontentloaded');
 
-    await page.click('.lang-btn:has-text("RU")');
+    await page.click('.lang-btn:text-is("RU")');
     await page.waitForLoadState('domcontentloaded');
 
     expect(page.url()).toContain('/ru/books');

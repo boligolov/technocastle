@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { t, type Lang, languages } from '../../../i18n/utils';
+import { t, type Lang, languages, contentLangs } from '../../../i18n/utils';
 import { getCollection } from 'astro:content';
 import { isHiddenBook } from '../../../utils/books';
 import { schema } from '../../../utils/schema';
@@ -15,7 +15,7 @@ const i = t(lang);
 
 const allBooks = await getCollection('books');
 const books = allBooks
-  .filter(b => b.data.lang === lang)
+  .filter(b => b.data.lang === contentLangs[lang])
   .filter(b => !isHiddenBook(b))
   .sort((a, b) => b.data.year - a.data.year);
 

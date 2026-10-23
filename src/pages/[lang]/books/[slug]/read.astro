@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import { t, type Lang } from '../../../../i18n/utils';
+import { t, displayLangs, type Lang } from '../../../../i18n/utils';
 import { getCollection, render } from 'astro:content';
 import { metaDescription, socialImage } from '../../../../utils/seo';
 import { isHiddenBook, isReadable } from '../../../../utils/books';
@@ -8,16 +8,16 @@ import { isHiddenBook, isReadable } from '../../../../utils/books';
 export async function getStaticPaths() {
   const allBooks = await getCollection('books');
   const readable = allBooks.filter(isReadable);
-  return readable.map(book => ({
-    params: { lang: book.data.lang, slug: book.data.bookSlug },
+  return readable.flatMap(book => displayLangs(book.data.lang).map(lang => ({
+    params: { lang, slug: book.data.bookSlug },
     props: {
       book,
       // The text may not be translated yet, so the page may not exist in every language
       alternateLangs: readable
         .filter(other => other.data.bookSlug === book.data.bookSlug)
-        .map(other => other.data.lang),
+        .flatMap(other => displayLangs(other.data.lang)),
     },
-  }));
+  })));
 }
 
 const { book, alternateLangs } = Astro.props;

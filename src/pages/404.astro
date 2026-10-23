@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
-import { languages, defaultLang, type Lang } from '../i18n/utils';
+import { languages, defaultLang, langTags, type Lang } from '../i18n/utils';
+import { transliterate } from '../i18n/translit';
 
 const messages: Record<Lang, { text: string; home: string }> = {
   ru: { text: 'Страница не найдена', home: 'На главную' },
+  'ru-l': { text: transliterate('Страница не найдена'), home: transliterate('На главную') },
   pl: { text: 'Nie znaleziono strony', home: 'Strona główna' },
   en: { text: 'Page not found', home: 'Home' },
 };
@@ -30,7 +32,7 @@ const langs = Object.keys(languages) as Lang[];
       <h1>404</h1>
       <ul>
         {langs.map(l => (
-          <li lang={l}>
+          <li lang={langTags[l]}>
             {messages[l].text} — <a href={`/${l}/`}>{messages[l].home} &rarr;</a>
           </li>
         ))}

@@ -1,5 +1,9 @@
+import { transliterate, transliterateDeep } from './translit';
+
 export const languages = {
   ru: 'Русский',
+  // Russian written in Latin letters, see translit.ts
+  'ru-l': transliterate('Русский (латиница)'),
   pl: 'Polski',
   en: 'English',
 } as const;
@@ -8,7 +12,18 @@ export type Lang = keyof typeof languages;
 
 export const defaultLang: Lang = 'ru';
 
-export const translations = {
+/** Languages content is written in; a Lang may show another language's content. */
+export type ContentLang = 'ru' | 'pl' | 'en';
+
+export const contentLangs: Record<Lang, ContentLang> = { ru: 'ru', 'ru-l': 'ru', pl: 'pl', en: 'en' };
+
+/** BCP 47 tags for the lang and hreflang attributes */
+export const langTags: Record<Lang, string> = { ru: 'ru', 'ru-l': 'ru-Latn', pl: 'pl', en: 'en' };
+
+/** Locales for formatting dates; ru-l pages are transliterated after rendering */
+export const dateLocales: Record<Lang, string> = { ru: 'ru-RU', 'ru-l': 'ru-RU', pl: 'pl-PL', en: 'en-US' };
+
+const written = {
   en: {
     nav: {
       home: 'Home',
@@ -138,3 +153,8 @@ export const translations = {
     },
   },
 } as const;
+
+export const translations = {
+  ...written,
+  'ru-l': transliterateDeep(written.ru),
+};

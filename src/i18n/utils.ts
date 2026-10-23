@@ -1,4 +1,11 @@
-import { translations, defaultLang, type Lang, languages } from './translations';
+import {
+  translations, defaultLang, languages, contentLangs, langTags, dateLocales,
+  type Lang, type ContentLang,
+} from './translations';
+
+const langCodes = Object.keys(languages) as Lang[];
+
+const langPrefix = new RegExp(`^/(${langCodes.join('|')})(/|$)`);
 
 export function getLangFromUrl(url: URL): Lang {
   const [, lang] = url.pathname.split('/');
@@ -21,14 +28,34 @@ export function internalHref(href: string): string {
   return href.startsWith('/') && !/[?#]/.test(href) ? withTrailingSlash(href) : href;
 }
 
+/** Languages that show content written in `lang`: Russian is also shown in Latin letters. */
+export function displayLangs(lang: ContentLang): Lang[] {
+  return langCodes.filter(l => contentLangs[l] === lang);
+}
+
+/**
+ * internalHref that also moves a link to the content's own language over to
+ * `lang`, e.g. /ru/ links shown on /ru-l/ pages. Other links stay as written.
+ */
+export function localizedHref(lang: Lang, href: string): string {
+  const linkLang = href.match(langPrefix)?.[1];
+  const moved = linkLang === contentLangs[lang]
+    ? href.replace(langPrefix, `/${lang}$2`)
+    : href;
+  return internalHref(moved);
+}
+
 export function localizedPath(lang: Lang, path: string): string {
-  const clean = path.replace(/^\/[a-z]{2}(\/|$)/, '/');
+  const clean = path.replace(langPrefix, '/');
   return withTrailingSlash(`/${lang}${clean}`);
 }
 
 export function switchLangPath(currentPath: string, newLang: Lang): string {
-  const stripped = currentPath.replace(/^\/[a-z]{2}(\/|$)/, '/');
+  const stripped = currentPath.replace(langPrefix, '/');
   return withTrailingSlash(`/${newLang}${stripped}`);
 }
 
-export { translations, defaultLang, languages, type Lang };
+export {
+  translations, defaultLang, languages, contentLangs, langTags, dateLocales,
+  type Lang, type ContentLang,
+};

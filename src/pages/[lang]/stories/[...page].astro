@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { t, withTrailingSlash, type Lang, languages } from '../../../i18n/utils';
+import { t, withTrailingSlash, type Lang, languages, contentLangs } from '../../../i18n/utils';
 import { schema } from '../../../utils/schema';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { GetStaticPathsOptions, Page } from 'astro';
@@ -12,12 +12,12 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const pageSize = 10;
   // Page counts per language: a paginated page may not exist in every language
   const pageCounts = Object.fromEntries(langs.map(l => [
-    l, Math.max(1, Math.ceil(allStories.filter(s => s.data.lang === l).length / pageSize)),
+    l, Math.max(1, Math.ceil(allStories.filter(s => s.data.lang === contentLangs[l]).length / pageSize)),
   ]));
 
   return langs.flatMap(lang => {
     const filtered = allStories
-      .filter(s => s.data.lang === lang)
+      .filter(s => s.data.lang === contentLangs[lang])
       .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
     return paginate(filtered, {

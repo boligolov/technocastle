@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { t, internalHref, withTrailingSlash, type Lang, languages } from '../../i18n/utils';
+import { t, localizedHref, withTrailingSlash, type Lang, languages, contentLangs } from '../../i18n/utils';
 import { schema } from '../../utils/schema';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { GetStaticPathsOptions, Page } from 'astro';
@@ -12,12 +12,12 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const pageSize = 10;
   // Page counts per language: a paginated page may not exist in every language
   const pageCounts = Object.fromEntries(langs.map(l => [
-    l, Math.max(1, Math.ceil(allItems.filter(item => item.data.lang === l).length / pageSize)),
+    l, Math.max(1, Math.ceil(allItems.filter(item => item.data.lang === contentLangs[l]).length / pageSize)),
   ]));
 
   return langs.flatMap(lang => {
     const filtered = allItems
-      .filter(item => item.data.lang === lang)
+      .filter(item => item.data.lang === contentLangs[lang])
       .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
     return paginate(filtered, {
@@ -70,7 +70,7 @@ const jsonLd = page.currentPage === 1 ? [ld.website(), ld.author()] : [];
             </div>
             <h3>{item.data.title}</h3>
             <p>{item.data.description}</p>
-            <a href={internalHref(item.data.link)} class="card-link">{i.home.readMore} &rarr;</a>
+            <a href={localizedHref(lang, item.data.link)} class="card-link">{i.home.readMore} &rarr;</a>
           </div>
           {item.data.image && (
             <Image class="card-image" src={item.data.image} alt={item.data.title} widths={[160, 320, 480, 800]} sizes="(max-width: 768px) 100vw, 160px" />

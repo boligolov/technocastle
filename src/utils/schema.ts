@@ -1,4 +1,4 @@
-import { t, type Lang } from '../i18n/utils';
+import { t, langTags, type Lang } from '../i18n/utils';
 
 type Node = Record<string, unknown>;
 
@@ -38,7 +38,7 @@ export function schema(site: URL | undefined, lang: Lang) {
       name: 'TechnoCastle',
       url: abs(`/${lang}/`),
       description: t(lang).home.tagline,
-      inLanguage: lang,
+      inLanguage: langTags[lang],
       author: authorRef,
     }),
 
@@ -62,7 +62,7 @@ export function schema(site: URL | undefined, lang: Lang) {
       url: abs(book.path),
       description: book.description,
       genre: book.genre,
-      inLanguage: lang,
+      inLanguage: langTags[lang],
       copyrightYear: book.year,
       image: book.image && abs(book.image),
       contentRating: book.ageRating,
@@ -78,7 +78,7 @@ export function schema(site: URL | undefined, lang: Lang) {
       url: abs(story.path),
       description: story.description,
       genre: story.tags,
-      inLanguage: lang,
+      inLanguage: langTags[lang],
       datePublished: story.date.toISOString().slice(0, 10),
       image: story.image && abs(story.image),
       author: authorRef,
@@ -94,7 +94,7 @@ export function schema(site: URL | undefined, lang: Lang) {
       url: abs(project.path),
       description: project.description,
       keywords: project.tags.join(', '),
-      inLanguage: lang,
+      inLanguage: langTags[lang],
       dateCreated: project.date.toISOString().slice(0, 10),
       image: project.image && abs(project.image),
       sameAs: project.url,
@@ -104,7 +104,7 @@ export function schema(site: URL | undefined, lang: Lang) {
     profilePage: (path: string): Node => ({
       '@type': 'ProfilePage',
       url: abs(path),
-      inLanguage: lang,
+      inLanguage: langTags[lang],
       mainEntity: authorRef,
     }),
   };

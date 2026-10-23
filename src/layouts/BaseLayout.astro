@@ -1,7 +1,7 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
 import '../styles/global.css';
-import { t, switchLangPath, withTrailingSlash, languages, defaultLang, type Lang } from '../i18n/utils';
+import { t, switchLangPath, withTrailingSlash, languages, defaultLang, langTags, type Lang } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -29,8 +29,9 @@ const {
 } = Astro.props;
 const description = Astro.props.description || t(lang).home.tagline;
 
-const htmlLang = { en: 'en', ru: 'ru', pl: 'pl' }[lang];
-const ogLocales = { en: 'en_US', ru: 'ru_RU', pl: 'pl_PL' };
+// Open Graph locales have no script part, so ru-l is ru_RU too
+const ogLocales: Record<Lang, string> = { en: 'en_US', ru: 'ru_RU', 'ru-l': 'ru_RU', pl: 'pl_PL' };
+const altLocales = [...new Set(alternateLangs.map(l => ogLocales[l]))].filter(l => l !== ogLocales[lang]);
 
 const fullTitle = `${title} | TechnoCastle`;
 const pathname = withTrailingSlash(Astro.url.pathname);
@@ -48,7 +49,7 @@ const jsonLdText = jsonLd.length > 0 &&
 ---
 
 <!doctype html>
-<html lang={htmlLang}>
+<html lang={langTags[lang]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -58,7 +59,7 @@ const jsonLdText = jsonLd.length > 0 &&
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {alternateLangs.map(l => (
-      <link rel="alternate" hreflang={l} href={langUrl(l)} />
+      <link rel="alternate" hreflang={langTags[l]} href={langUrl(l)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
     <meta property="og:site_name" content="TechnoCastle" />
@@ -67,8 +68,8 @@ const jsonLdText = jsonLd.length > 0 &&
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocales[lang]} />
-    {alternateLangs.filter(l => l !== lang).map(l => (
-      <meta property="og:locale:alternate" content={ogLocales[l]} />
+    {altLocales.map(l => (
+      <meta property="og:locale:alternate" content={l} />
     ))}
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
