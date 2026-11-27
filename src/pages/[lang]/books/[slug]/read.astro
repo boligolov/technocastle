@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import TranslatorCredit from '../../../../components/TranslatorCredit.astro';
 import { t, displayLangs, type Lang } from '../../../../i18n/utils';
 import { getCollection, render } from 'astro:content';
 import { metaDescription, socialImage } from '../../../../utils/seo';
@@ -42,6 +43,11 @@ const { Content } = await render(book);
       <h1>{book.data.title}</h1>
       {book.data.ageRating && (
         <span class="book-rating">{book.data.ageRating}</span>
+      )}
+      {book.data.translator && (
+        <div class="book-translator">
+          <TranslatorCredit lang={lang} translator={book.data.translator} />
+        </div>
       )}
     </header>
 
@@ -93,6 +99,10 @@ const { Content } = await render(book);
     border: 1px solid var(--border);
     padding: 0.15em 0.5em;
     color: var(--text-muted);
+  }
+
+  .book-translator {
+    margin-top: 0.8rem;
   }
 
   .book-toc {

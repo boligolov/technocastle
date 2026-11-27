@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TranslatorCredit from '../../../components/TranslatorCredit.astro';
 import { t, displayLangs, dateLocales, type Lang } from '../../../i18n/utils';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -87,17 +88,7 @@ const dateFormatted = story.data.date.toLocaleDateString(
         )}
       </div>
       {story.data.translator && (
-        <div class="story-translator">
-          <span class="translator-label">{i.stories.translatedBy}</span>
-          {story.data.translator.type === 'human' && story.data.translator.email ? (
-            <a href={`mailto:${story.data.translator.email}`} class="translator-name">{story.data.translator.name}</a>
-          ) : (
-            <span class="translator-name">{story.data.translator.name}</span>
-          )}
-          {story.data.translator.type === 'llm' && (
-            <span class="translator-badge">LLM</span>
-          )}
-        </div>
+        <TranslatorCredit lang={lang} translator={story.data.translator} />
       )}
       <a href={`/${lang}/stories/`} class="story-back">&larr; {i.stories.title}</a>
     </footer>
@@ -232,27 +223,6 @@ const dateFormatted = story.data.date.toLocaleDateString(
   .story-location::before {
     content: '·';
     margin-right: 1.5rem;
-  }
-
-  .story-translator {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-
-  .translator-name { color: var(--text-secondary); }
-  a.translator-name { color: var(--accent); text-decoration: none; }
-  a.translator-name:hover { color: var(--accent-hover); }
-
-  .translator-badge {
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    border: 1px solid var(--border);
-    padding: 0.1em 0.4em;
   }
 
   .story-back {

@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { t, type Lang } from '../i18n/utils';
+
+type Translator = NonNullable<CollectionEntry<'stories' | 'books'>['data']['translator']>;
+
+interface Props {
+  lang: Lang;
+  translator: Translator;
+}
+
+const { lang, translator } = Astro.props;
+---
+
+<div class="translator-credit">
+  <span class="translator-label">{t(lang).common.translatedBy}</span>
+  {translator.type === 'human' && translator.email ? (
+    <a href={`mailto:${translator.email}`} class="translator-name">{translator.name}</a>
+  ) : (
+    <span class="translator-name">{translator.name}</span>
+  )}
+  {translator.type === 'llm' && (
+    <span class="translator-badge">LLM</span>
+  )}
+</div>
+
+<style>
+  .translator-credit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .translator-name { color: var(--text-secondary); }
+  a.translator-name { color: var(--accent); text-decoration: none; }
+  a.translator-name:hover { color: var(--accent-hover); }
+
+  .translator-badge {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 1px solid var(--border);
+    padding: 0.1em 0.4em;
+  }
+</style>

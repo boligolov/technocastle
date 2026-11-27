@@ -1,23 +1,23 @@
 import { test, expect } from '@playwright/test';
 import { transliterate, transliterateDeep, transliterateHtml } from '../src/i18n/translit';
 
-// Examples from russian2/docs/transliteration.md
+// Examples from russian2/docs/transliteration.md, with ё as ë and э as ė
 test.describe('transliterate', () => {
   const cases: [string, string][] = [
     ['Русский язык', 'Russkij äzyk'],
-    ['Ёж и щука', 'Öż i s̈uka'],
+    ['Ёж и щука', 'Ëż i s̈uka'],
     ['Чашка чая', 'Ċaṡka ċaä'],
-    ['Это моя игра', 'Ëto moä igra'],
+    ['Это моя игра', 'Ėto moä igra'],
     ['Юлия', 'Üliä'],
     ['Подъезд', 'Podʺezd'],
-    ['Все / всё', 'Vse / vsö'],
+    ['Все / всё', 'Vse / vsë'],
     ['семья', 'semʹä'],
     ['ночь', 'noċʹ'],
     ['пишешь', 'piṡeṡʹ'],
-    ['объём', 'obʺöm'],
+    ['объём', 'obʺëm'],
     [
       'Съешь ещё этих мягких французских булок, да выпей чаю',
-      'Sʺeṡʹ es̈ö ëtih mägkih francuzskih bulok, da vypej ċaü',
+      'Sʺeṡʹ es̈ë ėtih mägkih francuzskih bulok, da vypej ċaü',
     ],
   ];
 
@@ -29,8 +29,8 @@ test.describe('transliterate', () => {
 
   test('keeps case, signs have no capitals', () => {
     expect(transliterate('ЩУКА')).toBe('S̈UKA');
-    expect(transliterate('ЖЁЛТЫЙ')).toBe('ŻÖLTYJ');
-    expect(transliterate('ОБЪЁМ, СЕМЬЯ')).toBe('OBʺÖM, SEMʹÄ');
+    expect(transliterate('ЖЁЛТЫЙ')).toBe('ŻËLTYJ');
+    expect(transliterate('ОБЪЁМ, СЕМЬЯ')).toBe('OBʺËM, SEMʹÄ');
   });
 
   test('covers the whole Russian alphabet', () => {
@@ -44,8 +44,8 @@ test.describe('transliterate', () => {
   });
 
   test('handles decomposed ё and й', () => {
-    expect(transliterate('ёжик')).toBe('öżik');
-    expect(transliterate('ЁЖ')).toBe('ÖŻ');
+    expect(transliterate('ёжик')).toBe('ëżik');
+    expect(transliterate('ЁЖ')).toBe('ËŻ');
     expect(transliterate('йод')).toBe('jod');
     expect(transliterate('мой')).toBe('moj');
   });

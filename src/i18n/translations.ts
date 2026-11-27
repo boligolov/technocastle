@@ -25,6 +25,9 @@ export const dateLocales: Record<Lang, string> = { ru: 'ru-RU', 'ru-l': 'ru-RU',
 
 const written = {
   en: {
+    common: {
+      translatedBy: 'Translated by',
+    },
     nav: {
       home: 'Home',
       books: 'Books',
@@ -55,7 +58,6 @@ const written = {
     stories: {
       title: 'Stories',
       subtitle: 'Short fiction, flash pieces, and experiments in form.',
-      translatedBy: 'Translated by'
     },
     projects: {
       title: 'Projects',
@@ -68,6 +70,9 @@ const written = {
   },
 
   ru: {
+    common: {
+      translatedBy: 'Перевод:',
+    },
     nav: {
       home: 'Главная',
       books: 'Книги',
@@ -98,7 +103,6 @@ const written = {
     stories: {
       title: 'Рассказы',
       subtitle: 'Короткая проза, миниатюры и эксперименты с формой.',
-      translatedBy: 'Перевод:',
     },
     projects: {
       title: 'Проекты',
@@ -111,6 +115,9 @@ const written = {
   },
 
   pl: {
+    common: {
+      translatedBy: 'Tłumaczenie:',
+    },
     nav: {
       home: 'Strona główna',
       books: 'Książki',
@@ -141,7 +148,6 @@ const written = {
     stories: {
       title: 'Opowiadania',
       subtitle: 'Krótka proza, miniatury i eksperymenty z formą.',
-      translatedBy: 'Tłumaczenie:',
     },
     projects: {
       title: 'Projekty',

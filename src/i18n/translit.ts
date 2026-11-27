@@ -1,12 +1,13 @@
-// Russian written in Latin letters, the scheme of the "Русский 2.0" project
-// (russian2/docs/transliteration.md). One letter maps to one letter regardless
-// of position; spelling, case and punctuation are kept as they are.
+// Russian written in Latin letters, based on the scheme of the "Русский 2.0"
+// project (russian2/docs/transliteration.md), with ё as ë and э as ė (changed
+// 2026-11-27). One letter maps to one letter regardless of position; spelling,
+// case and punctuation are kept as they are.
 
 const DIAERESIS = '̈';
 
 const letters: Record<string, string> = {
   А: 'A', а: 'a', Б: 'B', б: 'b', В: 'V', в: 'v', Г: 'G', г: 'g',
-  Д: 'D', д: 'd', Е: 'E', е: 'e', Ё: 'Ö', ё: 'ö', Ж: 'Ż', ж: 'ż',
+  Д: 'D', д: 'd', Е: 'E', е: 'e', Ё: 'Ë', ё: 'ë', Ж: 'Ż', ж: 'ż',
   З: 'Z', з: 'z', И: 'I', и: 'i', Й: 'J', й: 'j', К: 'K', к: 'k',
   Л: 'L', л: 'l', М: 'M', м: 'm', Н: 'N', н: 'n', О: 'O', о: 'o',
   П: 'P', п: 'p', Р: 'R', р: 'r', С: 'S', с: 's', Т: 'T', т: 't',
@@ -16,10 +17,10 @@ const letters: Record<string, string> = {
   Щ: 'S' + DIAERESIS, щ: 's' + DIAERESIS,
   // The signs have no capital forms
   Ъ: 'ʺ', ъ: 'ʺ', Ы: 'Y', ы: 'y', Ь: 'ʹ', ь: 'ʹ',
-  Э: 'Ë', э: 'ë', Ю: 'Ü', ю: 'ü', Я: 'Ä', я: 'ä',
-  // Decomposed ё and й (NFD). Letter by letter they would come out as
-  // ë (that is э) and i with a breve.
-  ['Е' + DIAERESIS]: 'Ö', ['е' + DIAERESIS]: 'ö',
+  Э: 'Ė', э: 'ė', Ю: 'Ü', ю: 'ü', Я: 'Ä', я: 'ä',
+  // Decomposed ё and й (NFD), mapped whole so the output is always precomposed;
+  // letter by letter й would come out as i with a breve.
+  ['Е' + DIAERESIS]: 'Ë', ['е' + DIAERESIS]: 'ë',
   'Й': 'J', 'й': 'j',
 };
 

@@ -2,6 +2,13 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** Who translated a story or book; LLM translations get a badge instead of a credit in JSON-LD. */
+const translator = z.object({
+  name: z.string(),
+  type: z.enum(['human', 'llm']),
+  email: z.email().optional(),
+});
+
 const latest = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/latest' }),
   schema: ({ image }) => z.object({
@@ -28,11 +35,7 @@ const stories = defineCollection({
     date: z.coerce.date(),
     location: z.string().optional(),
     storySlug: z.string(),
-    translator: z.object({
-      name: z.string(),
-      type: z.enum(['human', 'llm']),
-      email: z.email().optional(),
-    }).optional(),
+    translator: translator.optional(),
   }),
 });
 
@@ -53,6 +56,7 @@ const books = defineCollection({
       id: z.string(),
       title: z.string(),
     })),
+    translator: translator.optional(),
   }),
 });
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TranslatorCredit from '../../../components/TranslatorCredit.astro';
 import { t, displayLangs, type Lang } from '../../../i18n/utils';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -24,11 +25,13 @@ const readable = isReadable(book);
 
 const description = metaDescription(book.data.description);
 const image = await socialImage(book.data.cover);
+// Machine translations have no translator to credit
+const translator = book.data.translator?.type === 'human' ? book.data.translator.name : undefined;
 
 const ld = schema(Astro.site, lang);
 const jsonLd = [
   ld.book({
-    path, description, image,
+    path, description, image, translator,
     title: book.data.title,
     genre: book.data.genre,
     year: book.data.year,
@@ -71,6 +74,11 @@ const statusLabel = book.data.status === 'published'
       </div>
       <div class="book-right">
         <h1>{book.data.title}</h1>
+        {book.data.translator && (
+          <div class="book-translator">
+            <TranslatorCredit lang={lang} translator={book.data.translator} />
+          </div>
+        )}
         <p class="book-description" set:html={book.data.description}></p>
 
         {readable && book.data.chapters.length > 0 && (
@@ -162,6 +170,10 @@ const statusLabel = book.data.status === 'published'
     font-size: 2rem;
     margin-bottom: 0.6em;
     letter-spacing: -0.02em;
+  }
+
+  .book-translator {
+    margin-bottom: 1.2rem;
   }
 
   .book-description {

@@ -167,6 +167,37 @@ const dateFormatted = project.data.date.toLocaleDateString(
     color: var(--text-secondary);
   }
 
+  .prose :global(table) {
+    border-collapse: collapse;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 0.35rem 1.5rem 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: baseline;
+  }
+
+  .prose :global(th) {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .prose :global(td) {
+    color: var(--text);
+  }
+
+  .prose :global(td code) {
+    padding: 0;
+    font-size: 0.95em;
+  }
+
   .project-footer {
     margin-top: 3rem;
     padding-top: 1.5rem;

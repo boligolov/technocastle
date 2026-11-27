@@ -5,9 +5,11 @@ tags: ["Open Source", "Data", "Specification"]
 lang: en
 date: 2026-03-24
 projectSlug: "excsv"
-status: active
+status: archived
 url: "https://excsv.org"
 ---
+
+> The project is closed and archived. Its ideas live on and grow in [Text Tables](../texttables/).
 
 ExCSV (Extended Comma-Separated Values) is a self-describing tabular data format that extends plain CSV with an inline metadata header, column schema annotations, pre-computed aggregations, and SQL companions — all without breaking compatibility with any existing CSV reader.
 

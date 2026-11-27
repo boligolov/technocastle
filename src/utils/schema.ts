@@ -55,7 +55,7 @@ export function schema(site: URL | undefined, lang: Lang) {
 
     book: (book: {
       path: string; title: string; description?: string; genre: string;
-      year: number; image?: string; ageRating?: string;
+      year: number; image?: string; ageRating?: string; translator?: string;
     }): Node => compact({
       '@type': 'Book',
       name: book.title,
@@ -67,6 +67,7 @@ export function schema(site: URL | undefined, lang: Lang) {
       image: book.image && abs(book.image),
       contentRating: book.ageRating,
       author: authorRef,
+      translator: book.translator && { '@type': 'Person', name: book.translator },
     }),
 
     story: (story: {

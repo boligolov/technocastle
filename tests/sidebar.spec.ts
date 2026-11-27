@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { hiddenBookSlugs } from '../src/config/books.mjs';
 import { langs, loadCollection, inLang, chapterIds, translator, isReadable, type Entry } from './content';
 
@@ -10,6 +10,22 @@ const latest = loadCollection('latest');
 
 const isHidden = (book: Entry) => hiddenBookSlugs.includes(book.data.bookSlug);
 const pageSize = 10;
+
+/** The translator credit of a story or book: present only when the frontmatter has a translator. */
+async function expectTranslatorCredit(page: Page, entry: Entry) {
+  const block = page.locator('.translator-credit');
+  const credit = translator(entry);
+  if (!credit) {
+    await expect(block).toHaveCount(0);
+    return;
+  }
+  await expect(block).toBeVisible();
+  await expect(block.locator('.translator-name')).toContainText(credit.name);
+  await expect(block.locator('.translator-badge')).toHaveCount(credit.type === 'llm' ? 1 : 0);
+  if (credit.type === 'human' && credit.email) {
+    await expect(block.locator('a.translator-name')).toHaveAttribute('href', `mailto:${credit.email}`);
+  }
+}
 
 test.describe('Sidebar', () => {
   test.beforeEach(async ({ page }) => {
@@ -286,17 +302,7 @@ test.describe('Stories', () => {
 
     test(`${url} credits the translator only when there is one`, async ({ page }) => {
       await page.goto(url);
-      const credit = translator(story);
-      if (!credit) {
-        await expect(page.locator('.story-translator')).toHaveCount(0);
-        return;
-      }
-      await expect(page.locator('.story-translator')).toBeVisible();
-      await expect(page.locator('.translator-name')).toContainText(credit.name);
-      await expect(page.locator('.translator-badge')).toHaveCount(credit.type === 'llm' ? 1 : 0);
-      if (credit.type === 'human' && credit.email) {
-        await expect(page.locator('a.translator-name')).toHaveAttribute('href', `mailto:${credit.email}`);
-      }
+      await expectTranslatorCredit(page, story);
     });
   }
 
@@ -402,7 +408,17 @@ test.describe('Books', () => {
       await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(isHidden(book) ? 1 : 0);
     });
 
+    test(`${url} credits the translator only when there is one`, async ({ page }) => {
+      await page.goto(url);
+      await expectTranslatorCredit(page, book);
+    });
+
     if (isReadable(book)) {
+      test(`${url}read/ credits the translator only when there is one`, async ({ page }) => {
+        await page.goto(`${url}read/`);
+        await expectTranslatorCredit(page, book);
+      });
+
       test(`${url} links every chapter to the reading page`, async ({ page }) => {
         await page.goto(url);
         await expect(page.locator('.book-read-btn')).toHaveAttribute('href', `${url}read/`);
@@ -495,8 +511,13 @@ test.describe('Latest and pagination', () => {
   test('card image appears on the right', async ({ page }) => {
     const withImage = latest.find(item => item.data.image);
     test.skip(!withImage, 'no news item has an image');
-    await page.goto(`/${withImage!.lang}/`);
-    const order = await page.locator('.card-image').first().evaluate(el => getComputedStyle(el).order);
+    // Newer news push the item to later pages: open the page it is on now
+    const { lang } = withImage!;
+    const newerCount = inLang(latest, lang).filter(item => item.data.date > withImage!.data.date).length;
+    const pageNo = Math.floor(newerCount / pageSize) + 1;
+    await page.goto(pageNo === 1 ? `/${lang}/` : `/${lang}/${pageNo}/`);
+    const card = page.locator('.card', { hasText: withImage!.data.title });
+    const order = await card.locator('.card-image').evaluate(el => getComputedStyle(el).order);
     expect(order).toBe('1');
   });
 });
